@@ -15,6 +15,9 @@ spring:
   sql:
     init:
       mode: always
+  batch:
+    jdbc:
+      initialize-schema: always  # H2에서 배치 메타테이블 자동 생성
 
 mybatis:
   mapper-locations: classpath:/mapper/**/*.xml
