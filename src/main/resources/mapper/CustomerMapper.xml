@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ibk.customer.dao.CustomerMapper">
+
+    <!-- 결과 매핑 -->
+    <resultMap id="customerResultMap" type="com.ibk.customer.vo.CustomerVo">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="email" column="email"/>
+        <result property="phone" column="phone"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <!-- 공통 컬럼 -->
+    <sql id="customerColumns">
+        id, name, email, phone, status, created_at, updated_at
+    </sql>
+
+    <!-- 전체 조회 -->
+    <select id="findAll" resultMap="customerResultMap">
+        SELECT <include refid="customerColumns"/>
+        FROM customers
+        ORDER BY id
+    </select>
+
+    <!-- 단건 조회 -->
+    <select id="findById" parameterType="long" resultMap="customerResultMap">
+        SELECT <include refid="customerColumns"/>
+        FROM customers
+        WHERE id = #{id}
+    </select>
+
+    <!-- 이메일로 조회 -->
+    <select id="findByEmail" parameterType="string" resultMap="customerResultMap">
+        SELECT <include refid="customerColumns"/>
+        FROM customers
+        WHERE email = #{email}
+    </select>
+
+    <!-- 등록 -->
+    <insert id="insert" parameterType="com.ibk.customer.vo.CustomerVo" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO customers (name, email, phone, status, created_at, updated_at)
+        VALUES (#{name}, #{email}, #{phone}, #{status}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    </insert>
+
+    <!-- 수정 -->
+    <update id="update" parameterType="com.ibk.customer.vo.CustomerVo">
+        UPDATE customers
+        SET name = #{name},
+            email = #{email},
+            phone = #{phone},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id}
+    </update>
+
+    <!-- 삭제 -->
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM customers WHERE id = #{id}
+    </delete>
+
+</mapper>
