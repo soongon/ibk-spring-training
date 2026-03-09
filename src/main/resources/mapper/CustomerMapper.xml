@@ -62,4 +62,22 @@
         DELETE FROM customers WHERE id = #{id}
     </delete>
 
+    <!-- 동적 SQL: 조건 검색 -->
+    <select id="search" parameterType="com.ibk.customer.dto.CustomerSearchDto" resultMap="customerResultMap">
+        SELECT <include refid="customerColumns"/>
+        FROM customers
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="email != null and email != ''">
+                AND email LIKE CONCAT('%', #{email}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+        </where>
+        ORDER BY id
+    </select>
+
 </mapper>

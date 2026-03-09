@@ -1,5 +1,6 @@
 package com.ibk.customer.svc;
 
+import com.ibk.customer.dto.CustomerSearchDto;
 import com.ibk.customer.vo.CustomerVo;
 
 import java.util.List;
@@ -13,6 +14,8 @@ import java.util.List;
 public interface ICustomerSvc {
 
     List<CustomerVo> getAllCustomers();
+
+    List<CustomerVo> searchCustomers(CustomerSearchDto searchDto);
 
     CustomerVo getCustomerById(Long id);
 

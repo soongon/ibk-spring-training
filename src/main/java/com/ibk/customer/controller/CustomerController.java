@@ -1,6 +1,7 @@
 package com.ibk.customer.controller;
 
 import com.ibk.customer.dto.CustomerDto;
+import com.ibk.customer.dto.CustomerSearchDto;
 import com.ibk.customer.svc.ICustomerSvc;
 import com.ibk.customer.vo.CustomerVo;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +28,15 @@ public class CustomerController {
     @GetMapping
     public ResponseEntity<List<CustomerDto>> getAllCustomers() {
         List<CustomerVo> customers = customerSvc.getAllCustomers();
+        List<CustomerDto> result = customers.stream()
+                .map(this::toDto)
+                .toList();
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<CustomerDto>> searchCustomers(CustomerSearchDto searchDto) {
+        List<CustomerVo> customers = customerSvc.searchCustomers(searchDto);
         List<CustomerDto> result = customers.stream()
                 .map(this::toDto)
                 .toList();

@@ -1,10 +1,10 @@
 package com.ibk.customer.dao;
 
+import com.ibk.customer.dto.CustomerSearchDto;
 import com.ibk.customer.vo.CustomerVo;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
-import java.util.Optional;
 
 /**
  * 고객 MyBatis Mapper 인터페이스
@@ -25,4 +25,6 @@ public interface CustomerMapper {
     void update(CustomerVo customer);
 
     void deleteById(Long id);
+
+    List<CustomerVo> search(CustomerSearchDto searchDto);
 }

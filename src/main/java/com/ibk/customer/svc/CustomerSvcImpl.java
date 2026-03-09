@@ -1,6 +1,7 @@
 package com.ibk.customer.svc;
 
 import com.ibk.customer.biz.CustomerBiz;
+import com.ibk.customer.dto.CustomerSearchDto;
 import com.ibk.customer.vo.CustomerVo;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +27,12 @@ public class CustomerSvcImpl implements ICustomerSvc {
     public List<CustomerVo> getAllCustomers() {
         log.debug("전체 고객 조회 요청");
         return customerBiz.getAllCustomers();
+    }
+
+    @Override
+    public List<CustomerVo> searchCustomers(CustomerSearchDto searchDto) {
+        log.debug("고객 검색 요청: {}", searchDto);
+        return customerBiz.searchCustomers(searchDto);
     }
 
     @Override

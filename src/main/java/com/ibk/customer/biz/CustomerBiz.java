@@ -1,6 +1,7 @@
 package com.ibk.customer.biz;
 
 import com.ibk.customer.dao.CustomerMapper;
+import com.ibk.customer.dto.CustomerSearchDto;
 import com.ibk.customer.vo.CustomerVo;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +25,10 @@ public class CustomerBiz {
 
     public List<CustomerVo> getAllCustomers() {
         return customerMapper.findAll();
+    }
+
+    public List<CustomerVo> searchCustomers(CustomerSearchDto searchDto) {
+        return customerMapper.search(searchDto);
     }
 
     public CustomerVo getCustomerById(Long id) {
