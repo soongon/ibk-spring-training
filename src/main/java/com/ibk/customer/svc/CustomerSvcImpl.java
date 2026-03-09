@@ -2,6 +2,7 @@ package com.ibk.customer.svc;
 
 import com.ibk.customer.biz.CustomerBiz;
 import com.ibk.customer.dto.CustomerSearchDto;
+import com.ibk.customer.membership.bio.MembershipBio;
 import com.ibk.customer.vo.CustomerVo;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -12,9 +13,9 @@ import java.util.List;
 /**
  * 고객 서비스 구현체 (SVC)
  * IBK POST 시스템의 SVC 계층과 동일한 역할:
- *   - 트랜잭션 경계 설정 (Part 2에서 @Transactional 추가 예정)
+ *   - 트랜잭션 경계 설정 (@Transactional은 다음 Step에서 추가)
  *   - BIZ 호출 오케스트레이션
- *   - 필요 시 여러 BIZ를 조합
+ *   - BIO를 통한 타 도메인 연동
  */
 @Slf4j
 @Service
@@ -22,6 +23,7 @@ import java.util.List;
 public class CustomerSvcImpl implements ICustomerSvc {
 
     private final CustomerBiz customerBiz;
+    private final MembershipBio membershipBio;  // 멤버십 도메인 연동 (BIO 패턴)
 
     @Override
     public List<CustomerVo> getAllCustomers() {
@@ -44,7 +46,14 @@ public class CustomerSvcImpl implements ICustomerSvc {
     @Override
     public CustomerVo registerCustomer(CustomerVo customer) {
         log.info("고객 등록 요청: {}", customer.getName());
-        return customerBiz.registerCustomer(customer);
+
+        // 1. 고객 등록
+        CustomerVo saved = customerBiz.registerCustomer(customer);
+
+        // 2. 멤버십 자동 발급 (BIO를 통한 타 도메인 호출)
+        membershipBio.issueForNewCustomer(saved.getId());
+
+        return saved;
     }
 
     @Override

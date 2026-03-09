@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ibk.customer.membership.dao.MembershipMapper">
+
+    <resultMap id="membershipResultMap" type="com.ibk.customer.membership.vo.MembershipVo">
+        <id property="id" column="id"/>
+        <result property="customerId" column="customer_id"/>
+        <result property="grade" column="grade"/>
+        <result property="points" column="points"/>
+        <result property="issuedAt" column="issued_at"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.ibk.customer.membership.vo.MembershipVo"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO memberships (customer_id, grade, points, issued_at)
+        VALUES (#{customerId}, #{grade}, #{points}, CURRENT_TIMESTAMP)
+    </insert>
+
+    <select id="findByCustomerId" parameterType="long" resultMap="membershipResultMap">
+        SELECT id, customer_id, grade, points, issued_at
+        FROM memberships
+        WHERE customer_id = #{customerId}
+    </select>
+
+    <update id="updateGrade" parameterType="com.ibk.customer.membership.vo.MembershipVo">
+        UPDATE memberships
+        SET grade = #{grade}, points = #{points}
+        WHERE customer_id = #{customerId}
+    </update>
+
+</mapper>
