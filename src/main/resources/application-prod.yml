@@ -1,10 +1,25 @@
-# 운영 환경 설정
+# 운영 환경 설정 - PostgreSQL 연결 (실습 시 주소 변경 필요)
 server:
   port: 9090
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ibkdb
+    driver-class-name: org.postgresql.Driver
+    username: ibk
+    password: ibk1234
+  sql:
+    init:
+      mode: never
+
+mybatis:
+  mapper-locations: classpath:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
 
 logging:
   level:
     com.ibk.customer: WARN
 
 app:
-  description: "IBK Customer Service - 운영 환경"
+  description: "IBK Customer Service - 운영 환경 (PostgreSQL)"
