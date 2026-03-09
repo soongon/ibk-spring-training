@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ibk.customer.transaction.dao.TransactionMapper">
+
+    <select id="findByDate" resultType="com.ibk.customer.transaction.vo.TransactionVo">
+        SELECT id, customer_id, amount, type, description, transaction_date, created_at
+        FROM transactions
+        WHERE transaction_date = #{transactionDate}
+    </select>
+
+    <select id="aggregateByDate" resultType="com.ibk.customer.settlement.vo.DailySettlementVo">
+        SELECT customer_id,
+               #{transactionDate} AS settlement_date,
+               SUM(amount) AS total_amount,
+               COUNT(*) AS transaction_count
+        FROM transactions
+        WHERE transaction_date = #{transactionDate}
+        GROUP BY customer_id
+    </select>
+
+</mapper>

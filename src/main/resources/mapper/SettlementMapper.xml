@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ibk.customer.settlement.dao.SettlementMapper">
+
+    <insert id="insert" parameterType="com.ibk.customer.settlement.vo.DailySettlementVo">
+        MERGE INTO daily_settlements (customer_id, settlement_date, total_amount, transaction_count)
+        KEY (customer_id, settlement_date)
+        VALUES (#{customerId}, #{settlementDate}, #{totalAmount}, #{transactionCount})
+    </insert>
+
+    <select id="findByDate" resultType="com.ibk.customer.settlement.vo.DailySettlementVo">
+        SELECT id, customer_id, settlement_date, total_amount, transaction_count
+        FROM daily_settlements
+        WHERE settlement_date = #{settlementDate}
+    </select>
+
+    <select id="sumByCustomer" resultType="com.ibk.customer.settlement.vo.DailySettlementVo">
+        SELECT customer_id,
+               SUM(total_amount) AS total_amount,
+               SUM(transaction_count) AS transaction_count
+        FROM daily_settlements
+        GROUP BY customer_id
+    </select>
+
+</mapper>
