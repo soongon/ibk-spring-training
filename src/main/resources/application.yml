@@ -4,3 +4,10 @@ server:
 spring:
   application:
     name: ibk-customer-service
+  profiles:
+    active: dev
+
+# 공통 로깅 설정
+logging:
+  level:
+    com.ibk.customer: INFO

@@ -1,0 +1,10 @@
+# 개발 환경 설정
+server:
+  port: 8080
+
+logging:
+  level:
+    com.ibk.customer: DEBUG
+
+app:
+  description: "IBK Customer Service - 개발 환경"
